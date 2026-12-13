@@ -505,6 +505,8 @@
       color: #0f172a;
       padding: 2px 6px;
       min-width: 100px;
+      white-space: pre-wrap;
+      line-height: 1.4;
     }
 
     /* Responsif HP */
@@ -534,16 +536,16 @@
       }
     }
 
-    /* Mode Cetak / Simpan PDF */
+    /* Mode Cetak / Simpan PDF (Bersih Tanpa URL & Header/Footer Browser) */
     @media print {
       @page {
         size: A4 portrait;
-        margin: 12mm;
+        margin: 0;
       }
 
       body {
         background: #ffffff !important;
-        padding: 0;
+        padding: 14mm 15mm !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -562,7 +564,7 @@
       .receipt-paper {
         box-shadow: none;
         max-width: 100%;
-        padding: 8px 0;
+        padding: 0;
       }
 
       [contenteditable="true"] {
@@ -730,7 +732,6 @@
     // Bersihkan teks input menjadi angka murni
     function parseAngka(str) {
       if (typeof str === 'number') return str;
-      // Hapus Rp, spasi, titik ribuan, dan ambil bagian sebelum koma desimal
       let cleaned = String(str).replace(/Rp|\s|\./gi, '');
       if (cleaned.includes(',')) {
         cleaned = cleaned.split(',')[0];
@@ -837,7 +838,6 @@
     // Saat kolom nominal diklik: tampilkan angka polos agar mudah diedit seperti Excel
     function onAmountFocus(index, el) {
       el.textContent = items[index].amount === 0 ? '' : String(items[index].amount);
-      // Seleksi seluruh angka otomatis
       const range = document.createRange();
       range.selectNodeContents(el);
       const sel = window.getSelection();
@@ -874,7 +874,6 @@
     function addRow() {
       items.push({ desc: '', amount: 0 });
       renderTable();
-      // Otomatis fokus ke kolom deskripsi baris baru
       const rows = document.querySelectorAll('#itemsBody tr');
       const lastDesc = rows[rows.length - 1]?.querySelector('.cell-edit');
       if (lastDesc) lastDesc.focus();
@@ -936,7 +935,6 @@
 
     // Cetak / Simpan PDF
     function printReceipt() {
-      // Pastikan elemen yang sedang difokuskan kehilangan fokus agar format rupiah rapi
       if (document.activeElement) {
         document.activeElement.blur();
       }
