@@ -105,7 +105,7 @@
       background: #f1f5f9;
     }
 
-    /* Area Kanvas Kertas (Proporsi Setengah A4: 210mm x 148mm) */
+    /* Area Kanvas Kertas (Proporsi Setengah A4) */
     .canvas-wrapper {
       padding: 24px 16px;
       display: flex;
@@ -116,7 +116,7 @@
       width: 100%;
       max-width: 800px;
       background: #ffffff;
-      padding: 24px 32px 22px;
+      padding: 22px 30px 20px;
       border-radius: 6px;
       box-shadow: 0 12px 28px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.05);
       color: #0f172a;
@@ -128,7 +128,7 @@
       border-radius: 3px;
       transition: background-color 0.15s, box-shadow 0.15s;
       cursor: text;
-      min-width: 20px;
+      min-width: 18px;
       display: inline-block;
     }
 
@@ -160,7 +160,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1.5px solid #e2e8f0;
       gap: 16px;
     }
@@ -194,7 +194,7 @@
     .doc-meta {
       text-align: right;
       font-size: 11px;
-      line-height: 1.55;
+      line-height: 1.5;
       color: #475569;
       flex-shrink: 0;
     }
@@ -252,15 +252,22 @@
       box-shadow: 0 0 0 1px dashed #d97706;
     }
 
-    /* Info Penerima 2 Kolom Compact */
+    /* Info Box 2 Kolom: Kiri (Penerima & Metode) | Kanan (Data Muatan) */
     .info-box {
       background: #f8fafc;
       border-radius: 6px;
-      padding: 11px 14px;
-      margin-top: 12px;
+      padding: 10px 14px;
+      margin-top: 10px;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px 24px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 10px 20px;
+      align-items: center;
+    }
+
+    .info-left {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
     }
 
     .info-item-label {
@@ -276,7 +283,7 @@
       font-size: 12px;
       font-weight: 700;
       color: #0f172a;
-      line-height: 1.3;
+      line-height: 1.25;
       padding: 1px 4px;
       margin-left: -4px;
       white-space: pre-wrap;
@@ -287,9 +294,40 @@
       font-size: 11.5px;
     }
 
-    /* Tabel Rincian 5 Kolom (No, Rincian, Tanggal, Keterangan, Jumlah) */
+    /* Grid Detail Muatan di Sisi Kanan */
+    .cargo-grid {
+      display: grid;
+      grid-template-columns: 96px 10px 1fr;
+      row-gap: 4px;
+      align-items: baseline;
+      border-left: 1px solid #e2e8f0;
+      padding-left: 16px;
+      font-size: 11px;
+    }
+
+    .cargo-key {
+      color: #475569;
+      font-weight: 600;
+      text-align: right;
+      padding: 0 2px;
+    }
+
+    .cargo-sep {
+      color: #64748b;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .cargo-val {
+      color: #0f172a;
+      font-weight: 800;
+      padding: 0 3px;
+      text-transform: uppercase;
+    }
+
+    /* Tabel Rincian 5 Kolom */
     .table-wrapper {
-      margin-top: 12px;
+      margin-top: 10px;
     }
 
     .items-table {
@@ -299,7 +337,7 @@
 
     .items-table th {
       background: #f1f5f9;
-      padding: 7px 8px;
+      padding: 6px 8px;
       font-size: 9.5px;
       font-weight: 700;
       text-transform: uppercase;
@@ -316,29 +354,29 @@
     }
 
     .items-table th.col-date {
-      width: 96px;
+      width: 92px;
       text-align: center;
     }
 
     .items-table th.col-note {
-      width: 155px;
+      width: 150px;
       text-align: left;
     }
 
     .items-table th.col-amount {
-      width: 145px;
+      width: 140px;
       text-align: right;
     }
 
     .items-table th.col-action {
-      width: 28px;
+      width: 26px;
       text-align: center;
       background: transparent;
       border: none;
     }
 
     .items-table td {
-      padding: 7px 8px;
+      padding: 6px 8px;
       font-size: 11.5px;
       border-bottom: 1px solid #f1f5f9;
       vertical-align: middle;
@@ -353,7 +391,7 @@
 
     .items-table td.col-desc {
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .items-table td.col-date {
@@ -365,7 +403,7 @@
     .items-table td.col-note {
       color: #334155;
       font-weight: 500;
-      line-height: 1.3;
+      line-height: 1.25;
     }
 
     .items-table td.col-amount {
@@ -376,7 +414,7 @@
     }
 
     .items-table td.col-action {
-      padding: 4px 2px;
+      padding: 3px 2px;
       text-align: center;
       border-bottom: none;
     }
@@ -391,14 +429,14 @@
       padding: 2px 4px;
       margin: -2px -4px;
       text-align: center;
-      min-width: 72px;
+      min-width: 70px;
     }
 
     .amount-edit {
       padding: 2px 4px;
       margin: -2px -4px;
       text-align: right;
-      min-width: 90px;
+      min-width: 85px;
     }
 
     .btn-del-row {
@@ -424,7 +462,7 @@
     }
 
     .inline-add-row {
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .btn-add-row {
@@ -450,8 +488,8 @@
       background-color: #162436;
       color: #ffffff;
       border-radius: 6px;
-      padding: 12px 18px;
-      margin-top: 12px;
+      padding: 11px 18px;
+      margin-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -500,7 +538,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      margin-top: 18px;
+      margin-top: 16px;
       text-align: center;
     }
 
@@ -514,7 +552,7 @@
     }
 
     .sig-space {
-      height: 38px;
+      height: 36px;
     }
 
     .sig-line {
@@ -533,9 +571,9 @@
       line-height: 1.3;
     }
 
-    /* Garis batas setengah kertas A4 di layar & cetak */
+    /* Garis batas setengah kertas A4 */
     .cut-guide {
-      margin-top: 18px;
+      margin-top: 16px;
       border-top: 1px dashed #cbd5e1;
       text-align: right;
       font-size: 9px;
@@ -560,6 +598,15 @@
       .info-box {
         grid-template-columns: 1fr;
       }
+      .cargo-grid {
+        border-left: none;
+        border-top: 1px solid #e2e8f0;
+        padding-left: 0;
+        padding-top: 8px;
+      }
+      .cargo-key {
+        text-align: left;
+      }
       .total-banner {
         flex-direction: column;
         align-items: flex-start;
@@ -582,7 +629,7 @@
 
       body {
         background: #ffffff !important;
-        padding: 10mm 12mm !important;
+        padding: 9mm 12mm !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -652,7 +699,7 @@
       <div class="doc-header">
         <div class="header-left">
           <div class="company-name block-edit" id="elCompany" contenteditable="true" data-placeholder="NAMA PERUSAHAAN">PT. PUTRA FADJAR LOGISTIK</div>
-          <div class="doc-subtitle block-edit" id="elTitle" contenteditable="true" data-placeholder="JUDUL DOKUMEN">UJ BK 8303 CY</div>
+          <div class="doc-subtitle block-edit" id="elTitle" contenteditable="true" data-placeholder="JUDUL DOKUMEN">SLIP GAJI & UANG JALAN SUPIR</div>
         </div>
         <div class="doc-meta">
           <div class="meta-line">
@@ -671,23 +718,35 @@
         </div>
       </div>
 
-      <!-- Info Penerima 2 Kolom -->
+      <!-- Info Penerima & Detail Muatan -->
       <div class="info-box">
-        <div>
-          <div class="info-item-label">NAMA PENERIMA / KARYAWAN:</div>
-          <div class="info-item-value block-edit" id="elRecipient" contenteditable="true" data-placeholder="Ketik nama penerima...">TAMA</div>
+        <div class="info-left">
+          <div>
+            <div class="info-item-label">NAMA PENERIMA / KARYAWAN:</div>
+            <div class="info-item-value block-edit" id="elRecipient" contenteditable="true" data-placeholder="Ketik nama penerima...">TAMA</div>
+          </div>
+          <div>
+            <div class="info-item-label">METODE PEMBAYARAN:</div>
+            <div class="info-item-value normal-weight block-edit" id="elMethod" contenteditable="true" data-placeholder="Cash / Transfer">TRANSFER VIA BRI</div>
+          </div>
         </div>
-        <div>
-          <div class="info-item-label">DIVISI / POSISI:</div>
-          <div class="info-item-value block-edit" id="elDivision" contenteditable="true" data-placeholder="Ketik divisi...">OPERASIONAL</div>
-        </div>
-        <div>
-          <div class="info-item-label">METODE PEMBAYARAN:</div>
-          <div class="info-item-value normal-weight block-edit" id="elMethod" contenteditable="true" data-placeholder="Cash / Transfer">TRANSFER VIA BRI</div>
-        </div>
-        <div>
-          <div class="info-item-label">KETERANGAN:</div>
-          <div class="info-item-value normal-weight block-edit" id="elNote" contenteditable="true" data-placeholder="Ketik keterangan transaksi...">PAKAN 30 TON P. BARU RMU</div>
+
+        <div class="cargo-grid">
+          <div class="cargo-key" id="lblCargo1" contenteditable="true">Nomor Polisi</div>
+          <div class="cargo-sep">:</div>
+          <div class="cargo-val" id="valCargo1" contenteditable="true" data-placeholder="-">BK 8363 EI</div>
+
+          <div class="cargo-key" id="lblCargo2" contenteditable="true">Keterangan</div>
+          <div class="cargo-sep">:</div>
+          <div class="cargo-val" id="valCargo2" contenteditable="true" data-placeholder="-">PAKAN</div>
+
+          <div class="cargo-key" id="lblCargo3" contenteditable="true">Tonase</div>
+          <div class="cargo-sep">:</div>
+          <div class="cargo-val" id="valCargo3" contenteditable="true" data-placeholder="-">35 TON</div>
+
+          <div class="cargo-key" id="lblCargo4" contenteditable="true">DO</div>
+          <div class="cargo-sep">:</div>
+          <div class="cargo-val" id="valCargo4" contenteditable="true" data-placeholder="-">DEPO</div>
         </div>
       </div>
 
@@ -725,7 +784,7 @@
       <!-- Tanda Tangan 3 Kolom -->
       <div class="signatures">
         <div>
-          <div class="sig-title" id="elSig1Title" contenteditable="true">DITERIMA OLEH (KARYAWAN)</div>
+          <div class="sig-title" id="elSig1Title" contenteditable="true">DITERIMA OLEH (SUPIR)</div>
           <div class="sig-space"></div>
           <div class="sig-line">
             <span class="sig-name" id="elSig1Name" contenteditable="true" data-placeholder="(Nama Terang)"></span>
@@ -899,7 +958,6 @@
       items[index][field] = el.innerText;
     }
 
-    // Saat kolom nominal diklik: tampilkan angka polos agar mudah diedit
     function onAmountFocus(index, el) {
       el.textContent = items[index].amount === 0 ? '' : String(items[index].amount);
       const range = document.createRange();
@@ -909,13 +967,11 @@
       sel.addRange(range);
     }
 
-    // Saat angka diketik: hitung total & terbilang real-time
     function onAmountInput(index, el) {
       items[index].amount = parseAngka(el.textContent);
       recalculateTotal();
     }
 
-    // Saat selesai edit nominal: format kembali ke Rp X.XXX,00
     function onAmountBlur(index, el) {
       items[index].amount = parseAngka(el.textContent);
       el.textContent = formatRupiah(items[index].amount);
@@ -949,13 +1005,16 @@
       renderTable();
     }
 
-    // Simpan Pengaturan Default Perusahaan & Penandatangan ke Browser
+    // Simpan Pengaturan Default Perusahaan, Label Muatan & Tanda Tangan
     function saveDefaults() {
       const cfg = {
         company: document.getElementById('elCompany').innerText.trim(),
         title: document.getElementById('elTitle').innerText.trim(),
-        division: document.getElementById('elDivision').innerText.trim(),
         method: document.getElementById('elMethod').innerText.trim(),
+        lblCargo1: document.getElementById('lblCargo1').innerText.trim(),
+        lblCargo2: document.getElementById('lblCargo2').innerText.trim(),
+        lblCargo3: document.getElementById('lblCargo3').innerText.trim(),
+        lblCargo4: document.getElementById('lblCargo4').innerText.trim(),
         totalLabel: document.getElementById('elTotalLabel').innerText.trim(),
         sig1Title: document.getElementById('elSig1Title').innerText.trim(),
         sig2Title: document.getElementById('elSig2Title').innerText.trim(),
@@ -963,19 +1022,22 @@
         sig3Title: document.getElementById('elSig3Title').innerText.trim(),
         sig3Name: document.getElementById('elSig3Name').innerText.trim()
       };
-      localStorage.setItem('kwitansi_half_a4_defaults_v1', JSON.stringify(cfg));
-      alert('Pengaturan default perusahaan & tanda tangan berhasil disimpan!');
+      localStorage.setItem('kwitansi_cargo_half_a4_v1', JSON.stringify(cfg));
+      alert('Pengaturan default perusahaan, label muatan & tanda tangan berhasil disimpan!');
     }
 
     function loadDefaults() {
-      const raw = localStorage.getItem('kwitansi_half_a4_defaults_v1');
+      const raw = localStorage.getItem('kwitansi_cargo_half_a4_v1');
       if (!raw) return;
       try {
         const cfg = JSON.parse(raw);
         if (cfg.company) document.getElementById('elCompany').textContent = cfg.company;
         if (cfg.title) document.getElementById('elTitle').textContent = cfg.title;
-        if (cfg.division) document.getElementById('elDivision').textContent = cfg.division;
         if (cfg.method) document.getElementById('elMethod').textContent = cfg.method;
+        if (cfg.lblCargo1) document.getElementById('lblCargo1').textContent = cfg.lblCargo1;
+        if (cfg.lblCargo2) document.getElementById('lblCargo2').textContent = cfg.lblCargo2;
+        if (cfg.lblCargo3) document.getElementById('lblCargo3').textContent = cfg.lblCargo3;
+        if (cfg.lblCargo4) document.getElementById('lblCargo4').textContent = cfg.lblCargo4;
         if (cfg.totalLabel) document.getElementById('elTotalLabel').textContent = cfg.totalLabel;
         if (cfg.sig1Title) document.getElementById('elSig1Title').textContent = cfg.sig1Title;
         if (cfg.sig2Title) document.getElementById('elSig2Title').textContent = cfg.sig2Title;
@@ -988,7 +1050,10 @@
     // Reset Transaksi untuk Kwitansi Baru
     function resetTransaction() {
       document.getElementById('elRecipient').textContent = '';
-      document.getElementById('elNote').textContent = '';
+      document.getElementById('valCargo1').textContent = '';
+      document.getElementById('valCargo2').textContent = '';
+      document.getElementById('valCargo3').textContent = '';
+      document.getElementById('valCargo4').textContent = '';
       document.getElementById('elSig1Name').textContent = '';
       document.getElementById('elDate').textContent = getTodayIndo();
       generateDocNo();
